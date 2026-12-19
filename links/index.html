@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모아먼트 앱·유튜브 모음</title>
+<link rel="icon" type="image/png" href="../favicon.png">
+<meta name="description" content="모아먼트가 Google Play에 출시한 앱과 운영하는 유튜브 채널을 한곳에 모았습니다.">
+<style>
+  :root { --bg:#f7f8fb; --card:#fff; --text:#1c1e24; --muted:#5b6070; --line:#e3e6ee; --accent:#3d7bff; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#12141a; --card:#1b1e26; --text:#e8eaf0; --muted:#a0a6b6; --line:#2a2e3a; --accent:#6f9bff; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); line-height:1.6;
+         font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Malgun Gothic",sans-serif; }
+  .wrap { max-width:720px; margin:0 auto; padding:0 16px 48px; }
+  header { padding:36px 0 12px; }
+  header a.home { color:var(--muted); font-size:.9rem; text-decoration:none; }
+  h1 { font-size:clamp(1.5rem,5vw,2rem); margin:10px 0 4px; }
+  .lead { color:var(--muted); margin:0; }
+  h2 { font-size:1.1rem; margin:32px 0 12px; }
+  h2 small { color:var(--muted); font-weight:400; font-size:.85rem; }
+  .list { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:10px; }
+  .item { display:flex; align-items:center; gap:12px; padding:12px; background:var(--card); border:1px solid var(--line);
+          border-radius:14px; color:inherit; text-decoration:none; min-width:0; }
+  .item:hover { border-color:var(--accent); }
+  .item img, .item .yt { flex:none; width:52px; height:52px; border-radius:12px; }
+  .item .yt { display:grid; place-items:center; background:#ff0033; color:#fff; font-size:1.3rem; }
+  .item span { display:flex; flex-direction:column; min-width:0; }
+  .item b { font-size:.98rem; }
+  .item small { color:var(--muted); font-size:.82rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  footer { margin-top:40px; color:var(--muted); font-size:.82rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="home" href="../">← 모아먼트 홈페이지</a>
+    <h1>모아먼트 앱·유튜브 모음</h1>
+    <p class="lead">Google Play에 출시한 앱과 운영 중인 유튜브 채널을 한곳에 모았어요.</p>
+  </header>
+
+  <h2>Google Play 앱 <small>17개</small></h2>
+  <div class="list">
+      <a class="item" href="https://play.google.com/store/apps/details?id=com.jun5731.fruit_merge"><img src="../icons/fruit_merge.png" alt=""><span><b>과일 합치기</b><small>같은 과일을 합쳐 수박까지</small></span></a>
+      <a class="item" href="https://play.google.com/store/apps/details?id=com.jun5731.sky_hop"><img src="../icons/sky_hop.png" alt=""><span><b>스카이 홉</b><small>탭 한 번으로 날아오르기</small></span></a>
+      <a class="item" href="https://play.google.com/store/apps/details?id=com.jun5731.puzzle_2048"><img src="../icons/puzzle_2048.png" alt=""><span><b>2048 퍼즐</b><small>타일을 합쳐 2048 만들기</small></span></a>
+      <a class="item" href="https://play.google.com/store/apps/details?id=com.jun5731.sudoku"><img src="../icons/sudoku.png" alt=""><span><b>스도쿠</b><small>클래식 숫자 퍼즐</small></span></a>
+      <a class="item" href="https://play.google.com/store/apps/details?id=com.jun5731.idle_hero"><img src="../icons/idle_hero.png" alt=""><span><b>용사 키우기</b><small>자동 전투 방치형 RPG</small></span></a>
+      <a class="item" href="https://play.google.com/store/apps/details?id=com.jun5731.idle_tycoon"><img src="../icons/idle_tycoon.png" alt=""><span><b>부자 키우기</b><small>탭해서 거지에서 재벌까지</small></span></a>
+      <a class="item" href="https://play.google.com/store/apps/details?id=com.jun5731.kids_coloring"><img src="../icons/kids_coloring.png" alt=""><span><b>색칠 놀이</b><small>아이들을 위한 탭 색칠</small></span></a>
+      <a class="item" href="https://play.google.com/store/apps/details?id=com.moamentweave.mallangsurvivor"><img src="../icons/mallang.png" alt=""><span><b>말랑 서바이버</b><small>몰려오는 적을 버티는 생존 액션</small></span></a>
+      <a class="item" href="https://play.google.com/store/apps/details?id=com.moament.moa_news"><img src="https://play-lh.googleusercontent.com/0aXAikYpE67tLl64QG4kOqMpN8P35oL52wm_hjlfcFkvWz8nS5AkRi5VTnCMjkKYiuackOyk9h7HVU0OfyYR=s144" alt=""><span><b>모아 뉴스</b><small>관심 분야 새 뉴스 모아 보기</small></span></a>
+      <a class="item" href="https://play.google.com/store/apps/details?id=com.moament.home_note"><img src="https://play-lh.googleusercontent.com/gnaNC3fnlzwItWlpPzk5jiFMrpxs5rcXx12rHSnWWD7eGanvR7h3bcjFeQ-Tu6TuY-X_PqM0Q-6QuXbxygflIyk=s144" alt=""><span><b>모아 임장노트</b><small>집 보러 다닐 때 쓰는 임장 기록장</small></span></a>
+      <a class="item" href="https://play.google.com/store/apps/details?id=com.jun5731.daily_fortune"><img src="../icons/daily_fortune.png" alt=""><span><b>오늘의 운세</b><small>띠별 운세와 오늘의 명언</small></span></a>
+      <a class="item" href="https://play.google.com/store/apps/details?id=com.jun5731.random_roulette"><img src="../icons/random_roulette.png" alt=""><span><b>랜덤 룰렛</b><small>돌림판으로 쉽게 결정하기</small></span></a>
+      <a class="item" href="https://play.google.com/store/apps/details?id=com.jun5731.lotto_map"><img src="../icons/lotto_map.png" alt=""><span><b>로또 명당 지도</b><small>내 주변 로또 명당 찾기</small></span></a>
+      <a class="item" href="https://play.google.com/store/apps/details?id=com.moament.random_chat"><img src="../icons/random_chat.png" alt=""><span><b>통했다</b><small>랜덤으로 만나 나누는 2인 대화 게임</small></span></a>
+      <a class="item" href="https://play.google.com/store/apps/details?id=com.moament.jjirasi_ant"><img src="../icons/jjirasi_ant.png" alt=""><span><b>찌라시 개미</b><small>찌라시로 하는 모의투자 게임</small></span></a>
+      <a class="item" href="https://play.google.com/store/apps/details?id=com.moament.moa_chosung"><img src="../icons/moa_chosung.png" alt=""><span><b>모아 초성퀴즈</b><small>매일 5문제 초성 퀴즈</small></span></a>
+      <a class="item" href="https://play.google.com/store/apps/details?id=com.moament.doc_viewer"><img src="../icons/doc_viewer.png" alt=""><span><b>모든 문서 뷰어</b><small>PDF·문서 파일 바로 열기</small></span></a>
+  </div>
+
+  <h2>유튜브 채널 <small>6개</small></h2>
+  <div class="list">
+      <a class="item" href="https://www.youtube.com/channel/UCVRi0_jXonCSta3prOPBOIg"><span class="yt" aria-hidden="true">▶</span><span><b>오늘을 바꾸는 명언</b><small>매일 올라오는 명언 쇼츠</small></span></a>
+      <a class="item" href="https://www.youtube.com/channel/UCWfihsiRhk3vZOeV580kpHg"><span class="yt" aria-hidden="true">▶</span><span><b>오늘을 바꾸는 부처님 말씀</b><small>부처님 말씀과 경전 구절 쇼츠</small></span></a>
+      <a class="item" href="https://www.youtube.com/channel/UCG4LuWAzz1AuFNbpDdhAW3Q"><span class="yt" aria-hidden="true">▶</span><span><b>성경읽기</b><small>매일 듣는 성경 구절</small></span></a>
+      <a class="item" href="https://www.youtube.com/channel/UCWVvCBmRjud-WUB3oaFJVTw"><span class="yt" aria-hidden="true">▶</span><span><b>모아 블로그 지수</b><small>0명 블로그를 키우는 기록</small></span></a>
+      <a class="item" href="https://www.youtube.com/channel/UCGGn9zktdhVWnhVhf5vxPZA"><span class="yt" aria-hidden="true">▶</span><span><b>모아쇼핑</b><small>생활 속 쓸만한 상품 쇼츠</small></span></a>
+      <a class="item" href="https://www.youtube.com/channel/UCVdItw59IUPnZC3YS-GyZiQ"><span class="yt" aria-hidden="true">▶</span><span><b>모아먼트 게임</b><small>모아먼트 게임 영상</small></span></a>
+  </div>
+
+  <footer>문의 <a href="mailto:moament0929@gmail.com">moament0929@gmail.com</a> · © 2026 모아먼트 (Moament)</footer>
+</div>
+</body>
+</html>
