@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cut">
+<title>모아 연말정산 계산기 · 2026년 귀속 환급액 미리 보기</title>
+<meta name="claude:search" content="연말정산 환급액을 미리 계산하는 모바일 계산기. 연봉, 가족, 카드 사용액, 연금저축·의료비·교육비·월세 등을 단계별로 넣으면 예상 환급액이나 추가 납부액과 절세 팁을 보여 준다. 남색 머리띠와 흰 카드 화면, 결과에 동전이 떨어지는 연출.">
+<meta name="description" content="연봉·카드·가족만 넣으면 2027년 1월 연말정산 환급액을 1분 만에. 2026년 귀속 바뀐 세법(자녀 카드 한도, 주말부부 월세, 예체능 학원비) 반영.">
+<meta name="theme-color" content="#1f3b73">
+<style>
+:root{--navy:#1f3b73;--navy2:#2c4f95;--mint:#16b98a;--red:#e5484d;--bg:#f3f6fb;--card:#fff;--line:#e3e8f2;--sub:#6b7a93;--txt:#1b2333}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
+body{padding-bottom:calc(env(safe-area-inset-bottom) + var(--adpad,0px))}
+.wrap{max-width:520px;margin:0 auto;padding:0 16px 40px}
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:18px 16px 54px;position:relative}
+header .top{max-width:520px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+header h1{font-size:19px;margin:0;font-weight:800;letter-spacing:-.3px}
+header h1 small{display:block;font-size:12px;font-weight:500;opacity:.8;margin-top:3px}
+.snd{background:rgba(255,255,255,.15);border:0;color:#fff;border-radius:20px;padding:7px 11px;font-size:15px}
+.dday{max-width:520px;margin:12px auto 0;font-size:13px;opacity:.95;background:rgba(255,255,255,.12);border-radius:10px;padding:8px 11px}
+.card{background:var(--card);border-radius:18px;box-shadow:0 4px 18px rgba(31,59,115,.08);padding:18px 16px;margin-top:-40px;position:relative}
+.steps{display:flex;gap:6px;margin-bottom:14px}
+.steps i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.steps i.on{background:var(--mint)}
+h2{font-size:18px;margin:2px 0 4px}
+.lead{color:var(--sub);font-size:13px;margin:0 0 14px;line-height:1.5}
+.f{margin:12px 0}
+.f label.l{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+.f .h{font-size:12px;color:var(--sub);margin-top:5px;line-height:1.45}
+.in{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;background:#fff}
+.in:focus-within{border-color:var(--navy2)}
+.in input{flex:1;border:0;outline:0;font-size:18px;padding:12px 0;width:100%;background:transparent;font-weight:700;color:var(--txt)}
+.in span{color:var(--sub);font-size:14px;white-space:nowrap}
+.conv{font-size:12px;color:var(--navy2);margin-top:4px;min-height:14px}
+.cnt{display:flex;align-items:center;gap:10px}
+.cnt button{width:40px;height:40px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-size:20px;color:var(--navy)}
+.cnt b{min-width:34px;text-align:center;font-size:18px}
+.chk{display:flex;align-items:flex-start;gap:10px;padding:12px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer}
+.chk input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--mint);flex:none}
+.chk.on{border-color:var(--mint);background:#effbf6}
+.chk div{font-size:14px;font-weight:700}
+.chk div small{display:block;font-weight:400;color:var(--sub);font-size:12px;margin-top:3px;line-height:1.4}
+select{width:100%;font-size:16px;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--txt);font-weight:700}
+.grp{font-size:13px;font-weight:800;color:var(--navy2);margin:22px 0 4px;padding-top:12px;border-top:1px dashed var(--line)}
+.grp:first-of-type{border-top:0;padding-top:0;margin-top:6px}
+.nav{display:flex;gap:10px;margin-top:20px}
+.btn{flex:1;border:0;border-radius:14px;padding:15px;font-size:16px;font-weight:800;background:var(--navy);color:#fff}
+.btn.sub{background:#e9eef8;color:var(--navy);flex:.5}
+.btn.mint{background:var(--mint)}
+.res-top{text-align:center;padding:8px 0 4px}
+.res-top .k{font-size:14px;color:var(--sub)}
+.res-top .v{font-size:40px;font-weight:900;letter-spacing:-1px;margin:6px 0}
+.res-top .v.plus{color:var(--mint)}.res-top .v.minus{color:var(--red)}
+.res-top .s{font-size:13px;color:var(--sub)}
+.badge{display:inline-block;background:#fff4d6;color:#8a6100;font-size:12px;border-radius:8px;padding:4px 8px;margin-top:8px}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+td{padding:9px 2px;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right;font-weight:700}
+tr.sum td{font-weight:900;border-bottom:0;color:var(--navy)}
+tr.minor td{font-size:12.5px;color:var(--sub);padding:5px 2px 5px 12px}
+.tips{margin-top:18px}
+.tip{background:#effbf6;border-radius:14px;padding:12px 14px;margin:8px 0;font-size:14px;line-height:1.5}
+.tip b{color:#0c8a66}
+.note{font-size:11.5px;color:var(--sub);line-height:1.55;margin-top:18px}
+.foot{text-align:center;font-size:12px;color:var(--sub);margin-top:24px}
+.foot a{color:var(--sub)}
+.hidden{display:none!important}
+.pop{animation:pop .45s ease}
+@keyframes pop{0%{transform:scale(.8);opacity:0}100%{transform:scale(1);opacity:1}}
+.coin{position:fixed;top:-30px;font-size:26px;pointer-events:none;animation:fall 1.6s ease-in forwards;z-index:9}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.what{background:#f6f8fc;border-radius:12px;padding:10px 12px;font-size:12.5px;color:var(--sub);line-height:1.55;margin-top:8px}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>모아 연말정산 계산기<small>2026년 귀속 · 2027년 1월 정산</small></h1>
+    <button class="snd" id="snd" aria-label="소리 켜기/끄기">🔊</button>
+  </div>
+  <div class="dday" id="dday"></div>
+</header>
+<div class="wrap">
+  <div class="card" id="card">
+    <div class="steps" id="steps"></div>
+    <div id="view"></div>
+  </div>
+  <div class="foot">모아먼트 · <a href="https://junshiva5732.github.io/">회사 홈페이지</a> · <a href="privacy.html">개인정보처리방침</a><br>입력한 값은 이 기기에만 저장되고 어디에도 보내지 않아요.</div>
+</div>
+<script src="calc.js"></script>
+<script src="sound.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
