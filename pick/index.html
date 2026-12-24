@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>모아 랜덤 뽑기 - 사다리타기·제비뽑기·팀 나누기</title>
+<meta name="claude:search" content="랜덤 뽑기 도구 모음 앱. 사다리타기, 제비뽑기(당첨/꽝 카드 뒤집기), 팀 나누기, 순서 정하기, 숫자 추첨, 동전 던지기와 주사위, 룰렛 돌리기를 한 화면에서 고릅니다. 보라색 모바일 앱 화면에 효과음과 배경음이 나옵니다.">
+<meta name="description" content="사다리타기, 제비뽑기, 팀 나누기, 순서 정하기, 숫자 뽑기, 동전·주사위, 룰렛을 한 곳에서. 설치 없이 무료로 바로 쓰는 랜덤 뽑기 도구 모음.">
+<meta name="theme-color" content="#5B3DF5">
+<style>
+:root{--p:#5B3DF5;--p2:#7B61FF;--y:#FFC83D;--bg:#F4F2FF;--card:#fff;--tx:#1E1B33;--sub:#6E6A88;--line:#E3DFF5;--ok:#16B26E;--bad:#F0466B}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;font-size:16px;overscroll-behavior:none}
+body{padding-bottom:calc(env(safe-area-inset-bottom) + var(--adpad,0px));min-height:100vh}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+input,textarea{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:20;background:var(--p);color:#fff;display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top) + 10px) 12px 10px;box-shadow:0 2px 10px rgba(60,30,180,.25)}
+header h1{flex:1;margin:0;font-size:19px;font-weight:800;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hbtn{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:rgba(255,255,255,.14)}
+.hbtn.hide{visibility:hidden}
+main{max-width:560px;margin:0 auto;padding:14px 14px 30px}
+.hero{background:linear-gradient(135deg,#6C4CF1,#9B6BFF);color:#fff;border-radius:22px;padding:18px 18px 16px;margin-bottom:14px;position:relative;overflow:hidden}
+.hero b{font-size:21px;display:block;margin-bottom:4px}
+.hero span{opacity:.9;font-size:14px}
+.hero:after{content:"🎲";position:absolute;right:6px;bottom:-14px;font-size:54px;opacity:.3;transform:rotate(-12deg)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tool{background:var(--card);border-radius:18px;padding:16px 14px;text-align:left;box-shadow:0 2px 0 var(--line);display:flex;flex-direction:column;gap:4px;min-height:112px;transition:transform .1s}
+.tool:active{transform:scale(.97)}
+.tool .ic{font-size:32px;line-height:1}
+.tool b{font-size:17px;margin-top:6px}
+.tool small{color:var(--sub);font-size:12.5px;line-height:1.35}
+.tool.wide{grid-column:1/3;flex-direction:row;align-items:center;gap:12px;min-height:0}
+.foot{text-align:center;color:var(--sub);font-size:12px;margin-top:22px;line-height:1.8}
+.foot a{color:var(--sub)}
+.box{background:var(--card);border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 2px 0 var(--line)}
+.box h2{margin:0 0 10px;font-size:16px;display:flex;align-items:center;gap:6px}
+.box h2 em{font-style:normal;color:var(--sub);font-size:13px;font-weight:500;margin-left:auto}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip{display:inline-flex;align-items:center;gap:4px;background:#EFEBFF;color:#3A2A9E;border-radius:999px;padding:6px 6px 6px 12px;font-size:14.5px;font-weight:600;max-width:100%}
+.chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip button{width:22px;height:22px;border-radius:50%;background:rgba(58,42,158,.12);font-size:13px;line-height:22px;flex:none}
+.addrow{display:flex;gap:6px}
+.addrow input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#FBFAFF;outline:none}
+.addrow input:focus{border-color:var(--p2)}
+.btn{background:var(--p);color:#fff;border-radius:14px;padding:12px 16px;font-weight:700;font-size:16px}
+.btn.sm{padding:10px 14px;font-size:14.5px;border-radius:12px}
+.btn.ghost{background:#EFEBFF;color:var(--p)}
+.btn.y{background:var(--y);color:#3B2A00}
+.btn.big{width:100%;padding:16px;font-size:18px;border-radius:16px;box-shadow:0 4px 0 #3F25C9}
+.btn.big:active{transform:translateY(2px);box-shadow:0 2px 0 #3F25C9}
+.btn:disabled{opacity:.45}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row.end{justify-content:flex-end}
+.quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.quick button{background:#F4F2FF;border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:13.5px;color:#4A3FA0}
+.stepper{display:flex;align-items:center;justify-content:space-between;padding:8px 0}
+.stepper label{font-weight:600}
+.stepper .ctl{display:flex;align-items:center;gap:10px}
+.stepper .ctl button{width:38px;height:38px;border-radius:12px;background:#EFEBFF;color:var(--p);font-size:22px;font-weight:800}
+.stepper .ctl b{min-width:36px;text-align:center;font-size:19px}
+.seg{display:flex;background:#EFEBFF;border-radius:12px;padding:3px;margin-bottom:8px}
+.seg button{flex:1;padding:9px 4px;border-radius:10px;font-weight:700;color:#6A5DB8;font-size:14.5px}
+.seg button.on{background:#fff;color:var(--p);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.txt{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#FBFAFF;outline:none}
+.check{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:15px}
+.check input{width:20px;height:20px;accent-color:var(--p)}
+.hint{color:var(--sub);font-size:13px;margin:6px 0 0;line-height:1.5}
+/* ladder */
+.ladder-wrap{background:var(--card);border-radius:18px;padding:12px 6px;box-shadow:0 2px 0 var(--line);margin-bottom:12px;overflow-x:auto}
+.lnames,.lres{display:grid;gap:2px}
+.lnames button{background:#EFEBFF;border-radius:10px;padding:8px 2px;font-size:13px;font-weight:700;color:#3A2A9E;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:2px solid transparent}
+.lnames button.done{opacity:.55}
+.lres div{border-radius:10px;padding:8px 2px;font-size:13px;font-weight:700;text-align:center;background:#FFF4D6;color:#6B4B00;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lres div.cover{background:#2E2A4F;color:#fff}
+.lres div.win{background:var(--y);color:#3B2A00}
+canvas.lad{display:block;width:100%}
+/* lots */
+.lots{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+.lot{aspect-ratio:3/4;perspective:600px}
+.lot .in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.lot.open .in{transform:rotateY(180deg)}
+.lot .f,.lot .b{position:absolute;inset:0;border-radius:12px;display:grid;place-items:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;font-weight:800;padding:4px;text-align:center;word-break:keep-all}
+.lot .f{background:linear-gradient(160deg,#7B61FF,#5B3DF5);color:#fff;font-size:20px;box-shadow:0 3px 0 #3F25C9}
+.lot .f:before{content:"";position:absolute;inset:6px;border:1.5px dashed rgba(255,255,255,.4);border-radius:8px}
+.lot .b{transform:rotateY(180deg);background:#E9E6F5;color:#7A7596;font-size:15px}
+.lot .b.win{background:var(--y);color:#3B2A00;font-size:16px;box-shadow:0 0 0 3px #FFE08A inset}
+/* teams */
+.teams{display:grid;gap:10px}
+.team{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 2px 0 var(--line);animation:pop .35s both}
+.team h3{margin:0;padding:10px 14px;color:#fff;font-size:16px;display:flex;justify-content:space-between}
+.team ul{list-style:none;margin:0;padding:10px 14px;display:flex;flex-wrap:wrap;gap:6px}
+.team li{background:#F4F2FF;border-radius:999px;padding:5px 12px;font-weight:600;font-size:14.5px}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+/* order */
+.olist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.olist li{background:var(--card);border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 0 var(--line);animation:pop .3s both;font-weight:700;font-size:17px}
+.olist li i{font-style:normal;width:34px;height:34px;border-radius:50%;background:#EFEBFF;color:var(--p);display:grid;place-items:center;font-size:15px;flex:none}
+.olist li.top i{background:var(--y);color:#3B2A00}
+/* numbers */
+.balls{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:64px;padding:6px 0}
+.ball{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:21px;color:#fff;background:radial-gradient(circle at 35% 30%,#9C86FF,#5B3DF5);box-shadow:0 4px 0 rgba(0,0,0,.12);animation:pop .3s both}
+.ball.roll{background:radial-gradient(circle at 35% 30%,#ddd,#999)}
+.numin{display:flex;gap:8px;align-items:center}.numin span{white-space:nowrap;font-weight:600;color:var(--sub)}
+.numin input{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px;text-align:center;font-size:18px;font-weight:700;background:#FBFAFF}
+/* coin dice */
+.stage{display:grid;place-items:center;min-height:210px;perspective:800px}
+.coin{width:150px;height:150px;position:relative;transform-style:preserve-3d}
+.coin div{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;font-size:36px;font-weight:900;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:8px solid #E0A800;background:radial-gradient(circle at 35% 30%,#FFE58A,#FFC83D);color:#8A5D00;box-shadow:inset 0 0 0 3px #FFF0B8}
+.coin .t{transform:rotateY(180deg);background:radial-gradient(circle at 35% 30%,#F1F1F1,#BDBDBD);border-color:#909090;color:#555;box-shadow:inset 0 0 0 3px #fff}
+.dice{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.die{width:84px;height:84px;background:#fff;border-radius:18px;box-shadow:0 5px 0 #D8D3EE,0 0 0 2px #E7E3F7 inset;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:12px}
+.die i{width:15px;height:15px;border-radius:50%;background:var(--tx);place-self:center;opacity:0}
+.die i.on{opacity:1}
+.die.red i.on{background:var(--bad)}
+.die.shake{animation:shake .12s linear infinite}
+@keyframes shake{0%{transform:rotate(-12deg) translateY(-4px)}50%{transform:rotate(10deg) translateY(3px)}100%{transform:rotate(-12deg) translateY(-4px)}}
+.hist{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.hist span{background:#EFEBFF;border-radius:8px;padding:3px 8px;font-size:13px;color:#4A3FA0}
+.big-res{font-size:28px;font-weight:900;text-align:center;margin:6px 0 2px;min-height:40px}
+/* wheel */
+.wheel-box{position:relative;width:100%;max-width:360px;margin:0 auto}
+.wheel-box canvas{width:100%;display:block}
+.wheel-box .pin{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-top:30px solid var(--bad);filter:drop-shadow(0 2px 2px rgba(0,0,0,.3));z-index:2}
+/* modal */
+.modal{position:fixed;inset:0;z-index:50;background:rgba(20,14,50,.55);display:none;align-items:center;justify-content:center;padding:20px}
+.modal.on{display:flex}
+.sheet{background:#fff;border-radius:22px;width:100%;max-width:420px;max-height:80vh;overflow:auto;padding:20px;animation:pop .25s both;text-align:center}
+.sheet h3{margin:0 0 6px;font-size:15px;color:var(--sub);font-weight:600}
+.sheet .res{font-size:30px;font-weight:900;margin:8px 0 14px;word-break:keep-all;color:var(--p)}
+.sheet .resl{text-align:left;margin:0 0 14px;padding:0;list-style:none;display:grid;gap:6px}
+.sheet .resl li{background:#F4F2FF;border-radius:10px;padding:9px 12px;display:flex;justify-content:space-between;gap:10px;font-weight:600}
+.sheet .resl li b{color:var(--p)}
+.sheet .resl li.win{background:#FFF4D6}
+.sheet .row{justify-content:center}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
+.toast{position:fixed;left:50%;bottom:calc(30px + var(--adpad,0px));transform:translateX(-50%);background:#2E2A4F;color:#fff;border-radius:999px;padding:10px 18px;font-size:14px;z-index:70;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <button class="hbtn hide" id="back" aria-label="뒤로">←</button>
+  <h1 id="title">모아 랜덤 뽑기</h1>
+  <button class="hbtn" id="snd" aria-label="소리">🔊</button>
+</header>
+<main id="view"></main>
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<canvas id="confetti"></canvas>
+<div class="toast" id="toast"></div>
+<script src="sound.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
