@@ -201,7 +201,7 @@
         <div class="h" style="font-size:12px;color:var(--sub)">연금저축·IRP·기부는 12월 31일까지 낸 금액만 올해 공제돼요.</div></div>` : ''}
       <div class="nav"><button class="btn sub" id="edit">고치기</button><button class="btn mint" id="share">결과 공유하기</button></div>
       <button class="btn sub" id="reset" style="width:100%;margin-top:10px;flex:none">처음부터 다시</button>
-      <div class="note">이 결과는 2026년 귀속 세법(2026.1.1 시행 개정 포함)으로 계산한 예상치예요. 회사 연말정산 결과와 다를 수 있어요. 특히 떼인 세금, 공제 요건(부양가족 소득·나이 등), 감면(중소기업 취업자 소득세 감면 등)은 반영되지 않거나 단순하게 계산했어요. 정확한 금액은 국세청 홈택스 간소화 서비스와 회사 원천징수영수증으로 확인하세요.</div>`;
+      <div class="note">이 결과는 2026년 귀속 세법(2026.1.1 시행 개정 포함)으로 계산한 예상치예요. 회사 연말정산 결과와 다를 수 있어요. 특히 떼인 세금, 공제 요건(부양가족 소득·나이 등), 감면(중소기업 취업자 소득세 감면 등)은 반영되지 않거나 단순하게 계산했어요. 정확한 금액은 <a href="https://www.hometax.go.kr">국세청 홈택스(hometax.go.kr)</a> 간소화 서비스와 회사 원천징수영수증으로 확인하세요. 세법 출처: <a href="https://www.nts.go.kr">국세청(nts.go.kr)</a>, <a href="https://www.law.go.kr/법령/소득세법">소득세법(law.go.kr)</a>. 이 앱은 정부 기관과 관련 없는 민간 계산기예요.</div>`;
     countUp(document.getElementById('bigv'), Math.abs(r.refundTotal));
     if (plus && r.refundTotal > 0) { S.sfx.coin(); rain(); } else S.sfx.sad();
     document.getElementById('edit').addEventListener('click', () => { step = 0; S.sfx.back(); render(); scrollTop(); });
